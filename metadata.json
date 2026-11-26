@@ -1,0 +1,6 @@
+{
+  "name": "Cognifyz Data Visualization Workbench",
+  "description": "Interactive Data Visualization internship workspace for Shashi Kushwaha (Ref: CTI/A1/C434245) covering task analytics, custom CSV exploration, insight authoring, and ZIP submission packaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

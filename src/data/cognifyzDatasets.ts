@@ -1,0 +1,427 @@
+import { DataRow, DatasetBundle, TaskDefinition } from '../types/internship';
+import { profileColumns, rowsToCsv } from '../utils/csvParser';
+
+export const INTERNSHIP_PROFILE = {
+  internName: 'Shashi Kushwaha',
+  internEmail: 'kushwahashashi2025@gmail.com',
+  referenceId: 'CTI/A1/C434245',
+  company: 'Cognifyz IT Solutions Pvt. Ltd.',
+  position: 'Data Visualization Intern',
+  startDate: '2026-11-01',
+  endDate: '2026-12-01',
+  durationDisplay: '01/11/2026 to 01/12/2026',
+  mode: 'Remote Work · Flexible Hours',
+  submissionFormUrl: 'https://forms.gle/c3QZCheEySRDPV6V6',
+  linkedinUrl: 'https://www.linkedin.com/company/cognifyz-techonologies/',
+  supportEmail: 'support@cognifyz.com',
+  websiteUrl: 'https://www.cognifyz.com',
+  certificateFeeNote: 'Optional Digital Completion Certificate: ₹199 processing fee at final submission (issued within 10 working days).',
+};
+
+const investmentHeaders = [
+  'gender',
+  'age',
+  'Investment_Avenues',
+  'Mutual_Funds',
+  'Equity_Market',
+  'Debentures',
+  'Government_Bonds',
+  'Fixed_Deposits',
+  'PPF',
+  'Gold',
+  'Objective',
+  'Duration',
+  'Invest_Monitor',
+  'Expect',
+  'Avenue',
+  'Savings_Objectives',
+  'Source',
+];
+
+const investmentRows: DataRow[] = [
+  { gender: 'Female', age: 34, Investment_Avenues: 'Yes', Mutual_Funds: 1, Equity_Market: 2, Debentures: 5, Government_Bonds: 3, Fixed_Deposits: 7, PPF: 6, Gold: 4, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Female', age: 23, Investment_Avenues: 'Yes', Mutual_Funds: 4, Equity_Market: 3, Debentures: 2, Government_Bonds: 1, Fixed_Deposits: 5, PPF: 6, Gold: 7, Objective: 'Capital Appreciation', Duration: 'More than 5 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 30, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 6, Debentures: 4, Government_Bonds: 2, Fixed_Deposits: 5, PPF: 1, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Daily', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Retirement Plan', Source: 'Television' },
+  { gender: 'Male', age: 22, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 1, Debentures: 3, Government_Bonds: 7, Fixed_Deposits: 6, PPF: 4, Gold: 5, Objective: 'Income', Duration: 'Less than 1 year', Invest_Monitor: 'Daily', Expect: '10%-20%', Avenue: 'Equity', Savings_Objectives: 'Retirement Plan', Source: 'Internet' },
+  { gender: 'Female', age: 24, Investment_Avenues: 'No', Mutual_Funds: 2, Equity_Market: 1, Debentures: 3, Government_Bonds: 6, Fixed_Deposits: 4, PPF: 5, Gold: 7, Objective: 'Income', Duration: 'Less than 1 year', Invest_Monitor: 'Daily', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Retirement Plan', Source: 'Internet' },
+  { gender: 'Female', age: 24, Investment_Avenues: 'No', Mutual_Funds: 7, Equity_Market: 5, Debentures: 4, Government_Bonds: 6, Fixed_Deposits: 3, PPF: 1, Gold: 2, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Daily', Expect: '30%-40%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Internet' },
+  { gender: 'Female', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 6, Debentures: 4, Government_Bonds: 2, Fixed_Deposits: 5, PPF: 1, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 21, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 4, Fixed_Deposits: 6, PPF: 1, Gold: 5, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 35, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 3, PPF: 1, Gold: 6, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Retirement Plan', Source: 'Television' },
+  { gender: 'Male', age: 31, Investment_Avenues: 'Yes', Mutual_Funds: 1, Equity_Market: 3, Debentures: 7, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 2, Gold: 6, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '30%-40%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Female', age: 35, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 3, PPF: 1, Gold: 6, Objective: 'Growth', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Internet' },
+  { gender: 'Male', age: 29, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 5, Debentures: 7, Government_Bonds: 6, Fixed_Deposits: 3, PPF: 1, Gold: 4, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Female', age: 21, Investment_Avenues: 'No', Mutual_Funds: 1, Equity_Market: 2, Debentures: 3, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 6, Gold: 7, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Education', Source: 'Internet' },
+  { gender: 'Female', age: 28, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Female', age: 25, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 4, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 4, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Health Care', Source: 'Newspapers and Magazines' },
+  { gender: 'Female', age: 28, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 2, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 4, PPF: 1, Gold: 6, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Health Care', Source: 'Television' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 2, Debentures: 7, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 29, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 2, Debentures: 7, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 26, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 4, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 2, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Health Care', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 29, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 3, PPF: 1, Gold: 6, Objective: 'Growth', Duration: '3-5 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Female', age: 24, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 5, Government_Bonds: 6, Fixed_Deposits: 3, PPF: 1, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Health Care', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 4, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 2, PPF: 1, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 25, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 3, PPF: 1, Gold: 7, Objective: 'Growth', Duration: '3-5 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Public Provident Fund', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Female', age: 26, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 4, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '30%-40%', Avenue: 'Public Provident Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Female', age: 32, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 2, Gold: 6, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 26, Investment_Avenues: 'Yes', Mutual_Funds: 3, Equity_Market: 4, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 2, Gold: 7, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 31, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 7, Government_Bonds: 6, Fixed_Deposits: 4, PPF: 1, Gold: 5, Objective: 'Income', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Health Care', Source: 'Television' },
+  { gender: 'Male', age: 29, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 4, Gold: 7, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Television' },
+  { gender: 'Female', age: 34, Investment_Avenues: 'Yes', Mutual_Funds: 5, Equity_Market: 4, Debentures: 3, Government_Bonds: 2, Fixed_Deposits: 7, PPF: 1, Gold: 6, Objective: 'Income', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '10%-20%', Avenue: 'Mutual Fund', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 4, Equity_Market: 5, Debentures: 1, Government_Bonds: 2, Fixed_Deposits: 7, PPF: 3, Gold: 6, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '10%-20%', Avenue: 'Mutual Fund', Savings_Objectives: 'Education', Source: 'Television' },
+  { gender: 'Female', age: 31, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 6, Fixed_Deposits: 3, PPF: 1, Gold: 5, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 3, Gold: 6, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '30%-40%', Avenue: 'Equity', Savings_Objectives: 'Health Care', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 26, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 6, Government_Bonds: 4, Fixed_Deposits: 1, PPF: 5, Gold: 7, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Education', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 27, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 3, Debentures: 6, Government_Bonds: 5, Fixed_Deposits: 4, PPF: 1, Gold: 7, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Mutual Fund', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 30, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 1, Debentures: 3, Government_Bonds: 4, Fixed_Deposits: 5, PPF: 6, Gold: 7, Objective: 'Growth', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 30, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 1, PPF: 3, Gold: 6, Objective: 'Capital Appreciation', Duration: '1-3 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Retirement Plan', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 25, Investment_Avenues: 'Yes', Mutual_Funds: 5, Equity_Market: 4, Debentures: 7, Government_Bonds: 6, Fixed_Deposits: 1, PPF: 2, Gold: 3, Objective: 'Growth', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '30%-40%', Avenue: 'Public Provident Fund', Savings_Objectives: 'Health Care', Source: 'Financial Consultants' },
+  { gender: 'Male', age: 31, Investment_Avenues: 'Yes', Mutual_Funds: 2, Equity_Market: 4, Debentures: 7, Government_Bonds: 5, Fixed_Deposits: 3, PPF: 1, Gold: 6, Objective: 'Growth', Duration: '1-3 years', Invest_Monitor: 'Weekly', Expect: '20%-30%', Avenue: 'Equity', Savings_Objectives: 'Health Care', Source: 'Newspapers and Magazines' },
+  { gender: 'Male', age: 29, Investment_Avenues: 'Yes', Mutual_Funds: 4, Equity_Market: 3, Debentures: 5, Government_Bonds: 7, Fixed_Deposits: 2, PPF: 1, Gold: 6, Objective: 'Capital Appreciation', Duration: '3-5 years', Invest_Monitor: 'Monthly', Expect: '20%-30%', Avenue: 'Fixed Deposits', Savings_Objectives: 'Retirement Plan', Source: 'Financial Consultants' },
+];
+
+const restaurantHeaders = [
+  'Restaurant_Name',
+  'City',
+  'Cuisines',
+  'Price_Range',
+  'Average_Cost_for_Two',
+  'Has_Table_Booking',
+  'Has_Online_Delivery',
+  'Aggregate_Rating',
+  'Votes',
+  'Rating_Text',
+  'Latitude',
+  'Longitude',
+];
+
+const restaurantRows: DataRow[] = [
+  { Restaurant_Name: 'Bukhara Grill', City: 'New Delhi', Cuisines: 'North Indian', Price_Range: 4, Average_Cost_for_Two: 4500, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.8, Votes: 1840, Rating_Text: 'Excellent', Latitude: 28.598, Longitude: 77.173 },
+  { Restaurant_Name: 'Indian Accent', City: 'New Delhi', Cuisines: 'Modern Indian', Price_Range: 4, Average_Cost_for_Two: 5000, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.9, Votes: 2420, Rating_Text: 'Excellent', Latitude: 28.592, Longitude: 77.239 },
+  { Restaurant_Name: 'Karim Heritage', City: 'New Delhi', Cuisines: 'Mughlai', Price_Range: 2, Average_Cost_for_Two: 900, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.3, Votes: 3150, Rating_Text: 'Very Good', Latitude: 28.649, Longitude: 77.233 },
+  { Restaurant_Name: 'Saravana Bhavan', City: 'New Delhi', Cuisines: 'South Indian', Price_Range: 2, Average_Cost_for_Two: 700, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 2780, Rating_Text: 'Very Good', Latitude: 28.632, Longitude: 77.219 },
+  { Restaurant_Name: 'Big Chill Cafe', City: 'New Delhi', Cuisines: 'Italian', Price_Range: 3, Average_Cost_for_Two: 1600, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.6, Votes: 4120, Rating_Text: 'Excellent', Latitude: 28.600, Longitude: 77.227 },
+  { Restaurant_Name: 'Sagar Ratna', City: 'New Delhi', Cuisines: 'South Indian', Price_Range: 2, Average_Cost_for_Two: 650, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 3.9, Votes: 890, Rating_Text: 'Good', Latitude: 28.628, Longitude: 77.215 },
+  { Restaurant_Name: 'Burma Burma', City: 'Gurgaon', Cuisines: 'Asian', Price_Range: 3, Average_Cost_for_Two: 1800, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.7, Votes: 1520, Rating_Text: 'Excellent', Latitude: 28.495, Longitude: 77.089 },
+  { Restaurant_Name: 'CyberHub Social', City: 'Gurgaon', Cuisines: 'Continental', Price_Range: 3, Average_Cost_for_Two: 1500, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 2190, Rating_Text: 'Very Good', Latitude: 28.496, Longitude: 77.088 },
+  { Restaurant_Name: 'Pind Balluchi', City: 'Gurgaon', Cuisines: 'North Indian', Price_Range: 2, Average_Cost_for_Two: 1100, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 3.8, Votes: 620, Rating_Text: 'Good', Latitude: 28.472, Longitude: 77.072 },
+  { Restaurant_Name: 'Comorin Kitchen', City: 'Gurgaon', Cuisines: 'Modern Indian', Price_Range: 4, Average_Cost_for_Two: 3200, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.7, Votes: 1190, Rating_Text: 'Excellent', Latitude: 28.435, Longitude: 77.105 },
+  { Restaurant_Name: 'Farzi Bistro', City: 'Gurgaon', Cuisines: 'North Indian', Price_Range: 3, Average_Cost_for_Two: 2100, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.2, Votes: 940, Rating_Text: 'Very Good', Latitude: 28.494, Longitude: 77.087 },
+  { Restaurant_Name: 'Haldiram Express', City: 'Noida', Cuisines: 'North Indian', Price_Range: 1, Average_Cost_for_Two: 450, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.0, Votes: 1450, Rating_Text: 'Very Good', Latitude: 28.567, Longitude: 77.321 },
+  { Restaurant_Name: 'Made in India', City: 'Noida', Cuisines: 'North Indian', Price_Range: 4, Average_Cost_for_Two: 2900, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.3, Votes: 680, Rating_Text: 'Very Good', Latitude: 28.570, Longitude: 77.326 },
+  { Restaurant_Name: 'Bercos Garden', City: 'Noida', Cuisines: 'Chinese', Price_Range: 2, Average_Cost_for_Two: 1050, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 3.9, Votes: 730, Rating_Text: 'Good', Latitude: 28.568, Longitude: 77.323 },
+  { Restaurant_Name: 'Wok Express', City: 'Noida', Cuisines: 'Chinese', Price_Range: 1, Average_Cost_for_Two: 500, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 3.7, Votes: 410, Rating_Text: 'Good', Latitude: 28.582, Longitude: 77.311 },
+  { Restaurant_Name: 'Toscano Bistro', City: 'Bengaluru', Cuisines: 'Italian', Price_Range: 3, Average_Cost_for_Two: 1900, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.6, Votes: 1980, Rating_Text: 'Excellent', Latitude: 12.971, Longitude: 77.596 },
+  { Restaurant_Name: 'MTR 1924', City: 'Bengaluru', Cuisines: 'South Indian', Price_Range: 1, Average_Cost_for_Two: 400, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.7, Votes: 3890, Rating_Text: 'Excellent', Latitude: 12.955, Longitude: 77.585 },
+  { Restaurant_Name: 'Toit Brewpub', City: 'Bengaluru', Cuisines: 'Continental', Price_Range: 3, Average_Cost_for_Two: 2000, Has_Table_Booking: 'No', Has_Online_Delivery: 'No', Aggregate_Rating: 4.8, Votes: 5210, Rating_Text: 'Excellent', Latitude: 12.979, Longitude: 77.640 },
+  { Restaurant_Name: 'Nagarjuna', City: 'Bengaluru', Cuisines: 'South Indian', Price_Range: 2, Average_Cost_for_Two: 950, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 2640, Rating_Text: 'Very Good', Latitude: 12.973, Longitude: 77.608 },
+  { Restaurant_Name: 'Karavalli', City: 'Bengaluru', Cuisines: 'Coastal', Price_Range: 4, Average_Cost_for_Two: 3800, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.8, Votes: 1620, Rating_Text: 'Excellent', Latitude: 12.972, Longitude: 77.606 },
+  { Restaurant_Name: 'Leopold Cafe', City: 'Mumbai', Cuisines: 'Continental', Price_Range: 3, Average_Cost_for_Two: 1800, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.2, Votes: 2890, Rating_Text: 'Very Good', Latitude: 18.922, Longitude: 72.831 },
+  { Restaurant_Name: 'Bombay Canteen', City: 'Mumbai', Cuisines: 'Modern Indian', Price_Range: 4, Average_Cost_for_Two: 3100, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.7, Votes: 2340, Rating_Text: 'Excellent', Latitude: 19.000, Longitude: 72.827 },
+  { Restaurant_Name: 'Britannia & Co', City: 'Mumbai', Cuisines: 'Parsi', Price_Range: 2, Average_Cost_for_Two: 1000, Has_Table_Booking: 'No', Has_Online_Delivery: 'No', Aggregate_Rating: 4.5, Votes: 1920, Rating_Text: 'Excellent', Latitude: 18.936, Longitude: 72.840 },
+  { Restaurant_Name: 'Bademiya', City: 'Mumbai', Cuisines: 'Mughlai', Price_Range: 2, Average_Cost_for_Two: 850, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.1, Votes: 3110, Rating_Text: 'Very Good', Latitude: 18.923, Longitude: 72.832 },
+  { Restaurant_Name: 'Trishna Seafood', City: 'Mumbai', Cuisines: 'Coastal', Price_Range: 4, Average_Cost_for_Two: 3500, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.6, Votes: 1480, Rating_Text: 'Excellent', Latitude: 18.930, Longitude: 72.833 },
+  { Restaurant_Name: 'Vaishali', City: 'Pune', Cuisines: 'South Indian', Price_Range: 1, Average_Cost_for_Two: 450, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.5, Votes: 3420, Rating_Text: 'Excellent', Latitude: 18.520, Longitude: 73.841 },
+  { Restaurant_Name: 'Malaka Spice', City: 'Pune', Cuisines: 'Asian', Price_Range: 3, Average_Cost_for_Two: 1850, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 1710, Rating_Text: 'Very Good', Latitude: 18.536, Longitude: 73.893 },
+  { Restaurant_Name: 'Kayani Bakery', City: 'Pune', Cuisines: 'Bakery', Price_Range: 1, Average_Cost_for_Two: 300, Has_Table_Booking: 'No', Has_Online_Delivery: 'No', Aggregate_Rating: 4.6, Votes: 2150, Rating_Text: 'Excellent', Latitude: 18.514, Longitude: 73.878 },
+  { Restaurant_Name: 'Baan Tao', City: 'Pune', Cuisines: 'Chinese', Price_Range: 4, Average_Cost_for_Two: 3400, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.5, Votes: 840, Rating_Text: 'Excellent', Latitude: 18.553, Longitude: 73.903 },
+  { Restaurant_Name: 'Paradise Biryani', City: 'Hyderabad', Cuisines: 'Mughlai', Price_Range: 2, Average_Cost_for_Two: 950, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.3, Votes: 4650, Rating_Text: 'Very Good', Latitude: 17.441, Longitude: 78.487 },
+  { Restaurant_Name: 'Chutneys', City: 'Hyderabad', Cuisines: 'South Indian', Price_Range: 2, Average_Cost_for_Two: 750, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 2290, Rating_Text: 'Very Good', Latitude: 17.425, Longitude: 78.448 },
+  { Restaurant_Name: 'Jewel of Nizam', City: 'Hyderabad', Cuisines: 'Mughlai', Price_Range: 4, Average_Cost_for_Two: 3600, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.6, Votes: 980, Rating_Text: 'Excellent', Latitude: 17.391, Longitude: 78.382 },
+  { Restaurant_Name: 'Dakshin', City: 'Chennai', Cuisines: 'South Indian', Price_Range: 4, Average_Cost_for_Two: 3900, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.7, Votes: 1120, Rating_Text: 'Excellent', Latitude: 13.033, Longitude: 80.251 },
+  { Restaurant_Name: 'Murugan Idli', City: 'Chennai', Cuisines: 'South Indian', Price_Range: 1, Average_Cost_for_Two: 350, Has_Table_Booking: 'No', Has_Online_Delivery: 'Yes', Aggregate_Rating: 4.4, Votes: 3190, Rating_Text: 'Very Good', Latitude: 13.041, Longitude: 80.234 },
+  { Restaurant_Name: 'Annalakshmi', City: 'Chennai', Cuisines: 'South Indian', Price_Range: 3, Average_Cost_for_Two: 1400, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.3, Votes: 740, Rating_Text: 'Very Good', Latitude: 13.063, Longitude: 80.264 },
+  { Restaurant_Name: 'Peshawri', City: 'Chennai', Cuisines: 'North Indian', Price_Range: 4, Average_Cost_for_Two: 4200, Has_Table_Booking: 'Yes', Has_Online_Delivery: 'No', Aggregate_Rating: 4.6, Votes: 1340, Rating_Text: 'Excellent', Latitude: 13.011, Longitude: 80.220 },
+];
+
+export const BUILTIN_DATASETS: Record<'investment' | 'restaurant', DatasetBundle> = {
+  investment: {
+    id: 'investment',
+    name: 'Investment & Savings Survey',
+    sourceLabel: 'Cognifyz BI / Data Visualization Track',
+    description: '40 survey respondents across demographics, preferred investment avenues, objectives, expected returns, monitoring frequency, and information sources.',
+    rows: investmentRows,
+    columns: profileColumns(investmentHeaders, investmentRows),
+    rawCsv: rowsToCsv(investmentHeaders, investmentRows),
+  },
+  restaurant: {
+    id: 'restaurant',
+    name: 'Restaurant Market & Geo Analytics',
+    sourceLabel: 'Cognifyz Level 1–3 Analytics Track',
+    description: '36 dining establishments across 8 Indian metro cities with cuisines, price tiers, booking & delivery flags, aggregate ratings, vote counts, and geo-coordinates.',
+    rows: restaurantRows,
+    columns: profileColumns(restaurantHeaders, restaurantRows),
+    rawCsv: rowsToCsv(restaurantHeaders, restaurantRows),
+  },
+};
+
+export const DATASET_TASKS: Record<'investment' | 'restaurant', TaskDefinition[]> = {
+  investment: [
+    {
+      id: 'inv-l1-t1',
+      level: 'Level 1',
+      taskNumber: 'Task 1',
+      title: 'Dataset Overview & Preferred Investment Avenues',
+      objective: 'Inspect dataset structure and identify the most preferred primary investment avenues across all respondents.',
+      deliverables: ['Frequency distribution by Avenue', 'Top avenue market share comparison'],
+      chartKind: 'horizontal-bar',
+      xField: 'Avenue',
+      aggregation: 'count',
+      defaultInsight: 'Mutual Funds lead as the primary investment avenue (45%), followed by Fixed Deposits (22.5%) and Equity (17.5%), showing strong preference for managed diversification over direct stock picking.',
+    },
+    {
+      id: 'inv-l1-t2',
+      level: 'Level 1',
+      taskNumber: 'Task 2',
+      title: 'Gender Distribution & Participation Split',
+      objective: 'Visualize the demographic gender split of survey participants and compare participation in investment avenues.',
+      deliverables: ['Proportional gender breakdown', 'Segment count verification'],
+      chartKind: 'donut',
+      xField: 'gender',
+      aggregation: 'count',
+      defaultInsight: 'Male respondents represent 62.5% of the sample (25 entries) while Female respondents account for 37.5% (15 entries). Both cohorts show >80% active investment participation.',
+    },
+    {
+      id: 'inv-l1-t3',
+      level: 'Level 1',
+      taskNumber: 'Task 3',
+      title: 'Respondent Age Distribution',
+      objective: 'Plot an age distribution histogram to locate the primary working-age investor cohort.',
+      deliverables: ['Binned age histogram', 'Mean and median age summary'],
+      chartKind: 'histogram',
+      xField: 'age',
+      aggregation: 'count',
+      defaultInsight: 'Respondents cluster tightly between ages 24 and 31 (mean age 27.8 years), reflecting early-career professionals building medium-term wealth.',
+    },
+    {
+      id: 'inv-l2-t1',
+      level: 'Level 2',
+      taskNumber: 'Task 4',
+      title: 'Investment Objectives vs. Preferred Avenue',
+      objective: 'Cross-tabulate financial objectives (Capital Appreciation, Growth, Income) against chosen investment avenues.',
+      deliverables: ['Objective-to-Avenue heat matrix', 'Dominant pairing identification'],
+      chartKind: 'matrix',
+      xField: 'Objective',
+      groupField: 'Avenue',
+      aggregation: 'count',
+      defaultInsight: 'Capital Appreciation is the dominant objective (65%), strongly concentrated in Mutual Funds and Equity, whereas Income-focused respondents lean toward Fixed Deposits.',
+    },
+    {
+      id: 'inv-l2-t2',
+      level: 'Level 2',
+      taskNumber: 'Task 5',
+      title: 'Age vs. Equity Market Ranking Correlation',
+      objective: 'Examine whether investor age correlates with Equity Market priority ranking (1 = highest priority, 7 = lowest).',
+      deliverables: ['Scatter distribution plot', 'Cohort clustering insight'],
+      chartKind: 'scatter',
+      xField: 'age',
+      yField: 'Equity_Market',
+      groupField: 'gender',
+      aggregation: 'avg',
+      defaultInsight: 'Younger respondents (ages 21–25) assign sharper top-3 rankings to direct Equity Market participation compared to the 30–35 cohort who diversify into PPF and Mutual Funds.',
+    },
+    {
+      id: 'inv-l3-t1',
+      level: 'Level 3',
+      taskNumber: 'Task 6',
+      title: 'Information Sources & Savings Objectives Synthesis',
+      objective: 'Identify which advisory channels drive retirement, healthcare, and education savings decisions.',
+      deliverables: ['Source ranking chart', 'Strategic recommendation summary'],
+      chartKind: 'bar',
+      xField: 'Source',
+      groupField: 'Savings_Objectives',
+      aggregation: 'count',
+      defaultInsight: 'Financial Consultants (35%) and Newspapers/Magazines (30%) remain the primary decision drivers, especially for Retirement Plan and Health Care savings goals.',
+    },
+  ],
+  restaurant: [
+    {
+      id: 'res-l1-t1',
+      level: 'Level 1',
+      taskNumber: 'Task 1',
+      title: 'Top Cuisines Distribution',
+      objective: 'Identify the top cuisines across all listed restaurants and calculate their frequency share.',
+      deliverables: ['Sorted horizontal bar chart', 'Top 3 cuisine concentration'],
+      chartKind: 'horizontal-bar',
+      xField: 'Cuisines',
+      aggregation: 'count',
+      defaultInsight: 'South Indian (22.2%) and North Indian (16.7%) lead the market, followed by Mughlai and Modern Indian establishments.',
+    },
+    {
+      id: 'res-l1-t2',
+      level: 'Level 1',
+      taskNumber: 'Task 2',
+      title: 'City-Wise Restaurant Coverage & Average Rating',
+      objective: 'Compare city presence and evaluate how average customer ratings vary across metropolitan hubs.',
+      deliverables: ['City rating comparison bar chart', 'Top-performing city callout'],
+      chartKind: 'bar',
+      xField: 'City',
+      yField: 'Aggregate_Rating',
+      aggregation: 'avg',
+      defaultInsight: 'Bengaluru records the highest average rating (4.66), followed closely by Pune (4.50) and Mumbai (4.42), despite New Delhi having the largest venue sample.',
+    },
+    {
+      id: 'res-l1-t3',
+      level: 'Level 1',
+      taskNumber: 'Task 3',
+      title: 'Price Range Distribution',
+      objective: 'Visualize the distribution of dining price tiers (1 = Budget to 4 = Fine Dining).',
+      deliverables: ['Price tier count distribution', 'Budget vs. premium split'],
+      chartKind: 'donut',
+      xField: 'Price_Range',
+      aggregation: 'count',
+      defaultInsight: 'Upper-tier Price Range 4 (30.6%) and mid-tier Price Range 2 (27.8%) together form nearly 60% of the curated urban dining sample.',
+    },
+    {
+      id: 'res-l2-t1',
+      level: 'Level 2',
+      taskNumber: 'Task 4',
+      title: 'Online Delivery vs. Price Tier Matrix',
+      objective: 'Analyze how online delivery availability shifts across budget and premium dining tiers.',
+      deliverables: ['Cross-tabulation matrix', 'Operational adoption trend'],
+      chartKind: 'matrix',
+      xField: 'Price_Range',
+      groupField: 'Has_Online_Delivery',
+      aggregation: 'count',
+      defaultInsight: '100% of Price Range 1 and 90% of Price Range 2 venues offer online delivery, while Price Range 4 fine-dining restaurants overwhelmingly exclude delivery to preserve dine-in experience.',
+    },
+    {
+      id: 'res-l2-t2',
+      level: 'Level 2',
+      taskNumber: 'Task 5',
+      title: 'Geographic Footprint (Longitude vs. Latitude)',
+      objective: 'Plot restaurant spatial coordinates to visualize metro clusters across India.',
+      deliverables: ['Geo-coordinate scatter plot', 'Cluster identification'],
+      chartKind: 'scatter',
+      xField: 'Longitude',
+      yField: 'Latitude',
+      groupField: 'City',
+      aggregation: 'avg',
+      defaultInsight: 'Restaurants cluster sharply around NCR (28.5°N, 77.2°E), Mumbai/Pune (18.5–19.0°N), and the Southern corridor (Bengaluru/Chennai/Hyderabad).',
+    },
+    {
+      id: 'res-l3-t1',
+      level: 'Level 3',
+      taskNumber: 'Task 6',
+      title: 'Votes vs. Aggregate Rating Performance',
+      objective: 'Evaluate whether higher review vote volume corresponds to higher aggregate customer ratings.',
+      deliverables: ['Votes vs. Rating scatter plot', 'High-volume leader insights'],
+      chartKind: 'scatter',
+      xField: 'Votes',
+      yField: 'Aggregate_Rating',
+      groupField: 'Has_Table_Booking',
+      aggregation: 'avg',
+      defaultInsight: 'High-vote casual icons (>3,000 votes) consistently hold ratings above 4.3, while table-booking venues cluster tightly in the 4.3–4.9 quality band with lower vote variance.',
+    },
+  ],
+};
+
+export function generateDynamicTasksForCustomCsv(
+  columns: { name: string; type: 'numeric' | 'categorical' }[]
+): TaskDefinition[] {
+  const categorical = columns.filter((c) => c.type === 'categorical');
+  const numeric = columns.filter((c) => c.type === 'numeric');
+
+  const tasks: TaskDefinition[] = [];
+  const cat1 = categorical[0]?.name ?? columns[0]?.name ?? '';
+  const cat2 = categorical[1]?.name ?? cat1;
+  const num1 = numeric[0]?.name ?? '';
+  const num2 = numeric[1]?.name ?? num1;
+
+  if (cat1) {
+    tasks.push({
+      id: 'custom-l1-t1',
+      level: 'Level 1',
+      taskNumber: 'Task 1',
+      title: `Category Breakdown: ${cat1}`,
+      objective: `Rank the primary categories present in "${cat1}" across your uploaded dataset.`,
+      deliverables: ['Sorted frequency bars', 'Top category share'],
+      chartKind: 'horizontal-bar',
+      xField: cat1,
+      aggregation: 'count',
+      defaultInsight: `Primary breakdown of ${cat1} extracted automatically from your uploaded CSV dataset.`,
+    });
+  }
+
+  if (cat2) {
+    tasks.push({
+      id: 'custom-l1-t2',
+      level: 'Level 1',
+      taskNumber: 'Task 2',
+      title: `Proportional Split: ${cat2}`,
+      objective: `Examine the proportional distribution across "${cat2}".`,
+      deliverables: ['Donut share chart', 'Category count summary'],
+      chartKind: 'donut',
+      xField: cat2,
+      aggregation: 'count',
+      defaultInsight: `Proportional segmentation of ${cat2} across all valid records.`,
+    });
+  }
+
+  if (num1) {
+    tasks.push({
+      id: 'custom-l1-t3',
+      level: 'Level 1',
+      taskNumber: 'Task 3',
+      title: `Numeric Distribution: ${num1}`,
+      objective: `Visualize the spread and central tendency of "${num1}".`,
+      deliverables: ['Binned histogram', 'Mean and range inspection'],
+      chartKind: 'histogram',
+      xField: num1,
+      aggregation: 'count',
+      defaultInsight: `Distribution histogram of ${num1} showing concentration intervals and outliers.`,
+    });
+  }
+
+  if (cat1 && num1) {
+    tasks.push({
+      id: 'custom-l2-t1',
+      level: 'Level 2',
+      taskNumber: 'Task 4',
+      title: `Average ${num1} by ${cat1}`,
+      objective: `Compare mean "${num1}" performance across "${cat1}" groups.`,
+      deliverables: ['Grouped average bar chart', 'Variance comparison'],
+      chartKind: 'bar',
+      xField: cat1,
+      yField: num1,
+      aggregation: 'avg',
+      defaultInsight: `Cross-category average comparison highlighting top and bottom performers on ${num1}.`,
+    });
+  }
+
+  if (num1 && num2 && num1 !== num2) {
+    tasks.push({
+      id: 'custom-l2-t2',
+      level: 'Level 2',
+      taskNumber: 'Task 5',
+      title: `Correlation: ${num1} vs. ${num2}`,
+      objective: `Inspect potential linear or clustered correlation between "${num1}" and "${num2}".`,
+      deliverables: ['Scatter correlation plot', 'Outlier check'],
+      chartKind: 'scatter',
+      xField: num1,
+      yField: num2,
+      groupField: cat1 || undefined,
+      aggregation: 'avg',
+      defaultInsight: `Scatter correlation mapping ${num1} against ${num2} segmented by ${cat1 || 'dataset records'}.`,
+    });
+  }
+
+  if (cat1 && cat2 && cat1 !== cat2) {
+    tasks.push({
+      id: 'custom-l3-t1',
+      level: 'Level 3',
+      taskNumber: 'Task 6',
+      title: `Cross-Tabulation: ${cat1} × ${cat2}`,
+      objective: `Synthesize multi-dimensional co-occurrence between "${cat1}" and "${cat2}".`,
+      deliverables: ['Heat matrix', 'Executive synthesis'],
+      chartKind: 'matrix',
+      xField: cat1,
+      groupField: cat2,
+      aggregation: 'count',
+      defaultInsight: `Multi-dimensional matrix highlighting the strongest intersection cells between ${cat1} and ${cat2}.`,
+    });
+  }
+
+  return tasks;
+}
